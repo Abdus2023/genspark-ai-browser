@@ -149,8 +149,8 @@ func getLinks(n *html.Node) []string {
 	m := map[string]struct{}{}
 	var uniq []string
 	for _, v := range out {
-		if _, ok := tm[v]; !ok {
-			tm[v] = struct{}{}; uniq = append(uniq, v)
+		if _, ok := m[v]; !ok {
+			m[v] = struct{}{}; uniq = append(uniq, v)
 		}
 	}
 	sort.Strings(uniq)

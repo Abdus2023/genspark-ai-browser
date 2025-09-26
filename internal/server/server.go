@@ -17,7 +17,7 @@ import (
 	"genspark-mini/internal/extract"
 )
 
-//go:embed ../../web/*
+//go:embed web/*
 var webFS embed.FS
 
 // genspark: JSON helpers
@@ -34,7 +34,7 @@ func Serve(addr string) error {
 	// genspark: SPA assets
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		// genspark: serve index.html
-		b, err := webFS.ReadFile("../../web/index.html")
+		b, err := webFS.ReadFile("web/index.html")
 		if err != nil {
 			http.Error(w, err.Error(), http.StatusInternalServerError)
 			return
@@ -44,12 +44,12 @@ func Serve(addr string) error {
 	})
 
 	mux.HandleFunc("/app.js", func(w http.ResponseWriter, r *http.Request) {
-		b, _ := webFS.ReadFile("../../web/app.js")
+		b, _ := webFS.ReadFile("web/app.js")
 		w.Header().Set("Content-Type", "application/javascript; charset=utf-8")
 		_, _ = w.Write(b)
 	})
 	mux.HandleFunc("/styles.css", func(w http.ResponseWriter, r *http.Request) {
-		b, _ := webFS.ReadFile("../../web/styles.css")
+		b, _ := webFS.ReadFile("web/styles.css")
 		w.Header().Set("Content-Type", "text/css; charset=utf-8")
 		_, _ = w.Write(b)
 	})
